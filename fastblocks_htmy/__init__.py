@@ -7,8 +7,26 @@ from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _dist_version
 
 from .base import FastBlocksComponent
-from .layout import Container
-from .ui import Button, Field, Table
+from .layout import Column, Columns, Container, Footer, Hero, Level, Media, Section, Tile, Title
+from .ui import (
+    Alert,
+    Breadcrumb,
+    Button,
+    Card,
+    Checkbox,
+    Dialog,
+    Field,
+    Input,
+    Menu,
+    Navbar,
+    Pagination,
+    Progress,
+    Select,
+    Switch,
+    Table,
+    Tabs,
+    ValidationSummary,
+)
 
 try:
     __version__ = _dist_version("fastblocks-htmy")
@@ -16,10 +34,13 @@ except PackageNotFoundError:  # running from a source checkout without an instal
     __version__ = "0.0.0+dev"
 
 # Tested compatibility range for the fastblocks-ui dependency. The hard guard is the
-# pyproject pin; this import-time check is a friendly warning for runtime skew
-# (e.g. `pip install fastblocks-htmy` against a newer fastblocks-ui).
-_UI_MIN = (0, 5)
-_UI_MAX = (0, 6)
+# pyproject pin (`dependencies = ["fastblocks-ui>=0.6,<0.7", ...]`); this import-time
+# check is a friendly warning for runtime skew (e.g. `pip install fastblocks-htmy`
+# against a newer fastblocks-ui than the wheel was built/tested against). Keep this in
+# lockstep with the pyproject pin -- `tests/test_fastblocks_integration.py`'s
+# `test_ui_compat_range_matches_pyproject_pin` fails the build if they drift apart.
+_UI_MIN = (0, 6)
+_UI_MAX = (0, 7)
 
 
 def _check_fastblocks_ui() -> None:
@@ -44,10 +65,33 @@ def _check_fastblocks_ui() -> None:
 _check_fastblocks_ui()
 
 __all__ = [
+    "Alert",
+    "Breadcrumb",
     "Button",
+    "Card",
+    "Checkbox",
+    "Column",
+    "Columns",
     "Container",
+    "Dialog",
     "FastBlocksComponent",
     "Field",
+    "Footer",
+    "Hero",
+    "Input",
+    "Level",
+    "Media",
+    "Menu",
+    "Navbar",
+    "Pagination",
+    "Progress",
+    "Section",
+    "Select",
+    "Switch",
     "Table",
+    "Tabs",
+    "Tile",
+    "Title",
+    "ValidationSummary",
     "__version__",
 ]

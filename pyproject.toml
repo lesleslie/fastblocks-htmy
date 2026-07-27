@@ -1,6 +1,6 @@
 [project]
 name = "fastblocks-htmy"
-version = "0.1.0"
+version = "0.3.0"
 description = "Type-safe htmy components and a FastBlocks adapter over the fastblocks-ui design system"
 authors = [{name = "FastBlocks UI Team", email = "team@fastblocks-ui.dev"}]
 readme = "README.md"
@@ -19,8 +19,12 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastblocks-ui>=0.5,<0.6",
-    "htmy>=0.11",
+    "fastblocks-ui>=0.6,<0.7",
+    # Bounded on purpose: htmy 0.13 renamed the renderer entry point
+    # (`HTMY` -> `Renderer`), so the previous unbounded `>=0.11` silently
+    # admitted a breaking release. Widen only after checking the renderer
+    # and `Component`/`Context`/`SafeStr` surfaces this package imports.
+    "htmy>=0.13,<0.14",
 ]
 
 [project.urls]
@@ -33,6 +37,13 @@ dev = [
     "pytest>=8.0.0",
     "pytest-cov>=6.0.0",
     "pyright>=1.1.300",
+    # Test-only: exercises the real Jinja rendering path that FastBlocks itself
+    # uses under the hood (FastBlocks pre-processes `[[ ]]` to `{{ }}` at the
+    # source-byte level before Jinja ever parses a template — see
+    # fastblocks/adapters/templates/jinja2.py's `_apply_template_replacements` —
+    # so a plain jinja2.Environment is an accurate stand-in for that specific
+    # question without pulling in the full async/Oneiric/Redis machinery).
+    "jinja2>=3.1",
 ]
 
 [build-system]
@@ -45,6 +56,16 @@ exclude = ["tests*"]
 
 [tool.setuptools.package-data]
 fastblocks_htmy = ["py.typed"]
+
+[tool.uv.sources]
+# fastblocks-ui 0.6.0 is not on PyPI yet (newest published is 0.5.0), so the
+# `fastblocks-ui>=0.6,<0.7` runtime pin above is unsatisfiable from the index
+# and `uv sync` fails outright. This points local development at the sibling
+# checkout. It is dev-only metadata -- uv strips `tool.uv.sources` when
+# building a distribution, so a published wheel still carries the plain
+# `>=0.6,<0.7` requirement, which means this package cannot be *released*
+# until fastblocks-ui 0.6.0 is on PyPI. REMOVE THIS once 0.6.0 ships.
+fastblocks-ui = { path = "../fastblocks-ui", editable = true }
 
 [tool.ruff]
 line-length = 88
