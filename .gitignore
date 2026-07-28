@@ -15,6 +15,9 @@ coverage.json
 .oneiric_cache/
 .claude/
 
+# Tool caches (crackerjack betterleaks/gitleaks reports, etc.)
+.cache/
+
 # Virtual environments
 .venv
 venv/

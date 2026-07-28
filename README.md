@@ -48,9 +48,9 @@ integration test in `tests/test_fastblocks_integration.py` for what's actually
 confirmed).** Two integration paths exist with different maturity:
 
 1. **String helpers as plain Jinja globals — the path most likely to already work.**
-   ``ui_button``/``ui_card``/``ui_field``/``ui_alert`` (and the rest of
-   ``fastblocks_ui``'s exports) are ordinary functions returning strings. Registered
-   via ``templates.env.globals.update(template_globals())`` on FastBlocks' plain
+   `ui_button`/`ui_card`/`ui_field`/`ui_alert` (and the rest of
+   `fastblocks_ui`'s exports) are ordinary functions returning strings. Registered
+   via `templates.env.globals.update(template_globals())` on FastBlocks' plain
    Jinja2 adapter, calling them from a template is no different from calling any
    other Jinja global function:
 
@@ -69,9 +69,10 @@ confirmed).** Two integration paths exist with different maturity:
    [[ ui_button(text="Save", variant="primary") ]]
    ```
 
-2. **Typed htmy components used directly as ``[[ Button(...) ]]`` template
+1. **Typed htmy components used directly as `[[ Button(...) ]]` template
    expressions — do not rely on this yet.** Two independent issues mean this is
    *not* known to work as a bare template expression today:
+
    - FastBlocks' real htmy component-loading path discovers components from
      `.py` **source files** under a `templates/<app>/components/` search path,
      validated by a sandboxed AST loader that only allows `dataclasses`/`typing`

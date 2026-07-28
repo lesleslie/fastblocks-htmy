@@ -8,6 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This is the first tracked entry; earlier `0.1.0`/`0.2.0` history was not
 retroactively documented here.
 
+## [0.4.0] - 2026-07-28
+
+### Added
+
+- api: Class_/attrs passthrough, manifest-aligned Button, LICENSE
+- Scaffold fastblocks-htmy (typed htmy layer over fastblocks-ui)
+
+### Fixed
+
+- Commit the package source that was never tracked
+- deps: Pin fastblocks-ui >=0.7,<0.8 to match the published release
+
+### Documentation
+
+- Remove duplicate spec.md
+
+### Internal
+
+- deps: Resolve fastblocks-ui from PyPI
+
 ## [0.3.0] - 2026-07-26
 
 ### Added

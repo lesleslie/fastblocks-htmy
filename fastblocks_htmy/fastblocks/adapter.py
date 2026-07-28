@@ -169,7 +169,9 @@ def asset_paths() -> dict[str, Path]:
     }
 
 
-def asset_urls(*, mount: str = "/static/fastblocks-ui", cache_bust: bool = True) -> dict[str, str]:
+def asset_urls(
+    *, mount: str = "/static/fastblocks-ui", cache_bust: bool = True
+) -> dict[str, str]:
     """Return cache-busted static URLs for the assets under ``mount``."""
     suffix = f"?v={fastblocks_ui.__version__}" if cache_bust else ""
     return {

@@ -1,6 +1,6 @@
 [project]
 name = "fastblocks-htmy"
-version = "0.3.0"
+version = "0.4.0"
 description = "Type-safe htmy components and a FastBlocks adapter over the fastblocks-ui design system"
 authors = [{name = "FastBlocks UI Team", email = "team@fastblocks-ui.dev"}]
 readme = "README.md"

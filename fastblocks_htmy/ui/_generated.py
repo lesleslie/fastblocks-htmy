@@ -11,18 +11,33 @@ next time this script runs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field as dataclass_field
+from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from typing import Any
 
 from fastblocks_ui import Size, Variant
 from fastblocks_ui import (
     alert as _alert,
+)
+from fastblocks_ui import (
     card as _card,
+)
+from fastblocks_ui import (
     checkbox as _checkbox,
+)
+from fastblocks_ui import (
     dialog as _dialog,
+)
+from fastblocks_ui import (
     input as _input,
+)
+from fastblocks_ui import (
     pagination as _pagination,
+)
+from fastblocks_ui import (
     progress as _progress,
+)
+from fastblocks_ui import (
     switch as _switch,
 )
 from htmy import Context
@@ -43,7 +58,14 @@ class Alert(FastBlocksComponent):
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_alert(content=self.content, variant=self.variant, class_=self.class_, **self.attrs))
+        return str(
+            _alert(
+                content=self.content,
+                variant=self.variant,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -60,7 +82,15 @@ class Card(FastBlocksComponent):
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_card(header=self.header, body=self.body, footer=self.footer, class_=self.class_, **self.attrs))
+        return str(
+            _card(
+                header=self.header,
+                body=self.body,
+                footer=self.footer,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -76,7 +106,11 @@ class Checkbox(FastBlocksComponent):
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_checkbox(label=self.label, checked=self.checked, class_=self.class_, **self.attrs))
+        return str(
+            _checkbox(
+                label=self.label, checked=self.checked, class_=self.class_, **self.attrs
+            )
+        )
 
 
 @dataclass
@@ -94,7 +128,16 @@ class Dialog(FastBlocksComponent):
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_dialog(content=self.content, title=self.title, open=self.open, custom_element=self.custom_element, class_=self.class_, **self.attrs))
+        return str(
+            _dialog(
+                content=self.content,
+                title=self.title,
+                open=self.open,
+                custom_element=self.custom_element,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -106,12 +149,20 @@ class Input(FastBlocksComponent):
 
     value: object | None = None
     placeholder: object | None = None
-    type: str = 'text'
+    type: str = "text"
     class_: object = None
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_input(value=self.value, placeholder=self.placeholder, type=self.type, class_=self.class_, **self.attrs))
+        return str(
+            _input(
+                value=self.value,
+                placeholder=self.placeholder,
+                type=self.type,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -123,13 +174,22 @@ class Pagination(FastBlocksComponent):
 
     current: int
     total: int
-    url_pattern: str = '?page={page}'
+    url_pattern: str = "?page={page}"
     siblings: int = 2
     class_: object = None
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_pagination(current=self.current, total=self.total, url_pattern=self.url_pattern, siblings=self.siblings, class_=self.class_, **self.attrs))
+        return str(
+            _pagination(
+                current=self.current,
+                total=self.total,
+                url_pattern=self.url_pattern,
+                siblings=self.siblings,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -142,13 +202,23 @@ class Progress(FastBlocksComponent):
     value: int | float
     max_value: int | float = 100
     size: Size | None = None
-    variant: Variant = 'primary'
+    variant: Variant = "primary"
     show_label: bool = False
     class_: object = None
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_progress(value=self.value, max_value=self.max_value, size=self.size, variant=self.variant, show_label=self.show_label, class_=self.class_, **self.attrs))
+        return str(
+            _progress(
+                value=self.value,
+                max_value=self.max_value,
+                size=self.size,
+                variant=self.variant,
+                show_label=self.show_label,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
 
 
 @dataclass
@@ -164,5 +234,8 @@ class Switch(FastBlocksComponent):
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_switch(label=self.label, checked=self.checked, class_=self.class_, **self.attrs))
-
+        return str(
+            _switch(
+                label=self.label, checked=self.checked, class_=self.class_, **self.attrs
+            )
+        )

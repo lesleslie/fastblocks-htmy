@@ -7,7 +7,18 @@ from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _dist_version
 
 from .base import FastBlocksComponent
-from .layout import Column, Columns, Container, Footer, Hero, Level, Media, Section, Tile, Title
+from .layout import (
+    Column,
+    Columns,
+    Container,
+    Footer,
+    Hero,
+    Level,
+    Media,
+    Section,
+    Tile,
+    Title,
+)
 from .ui import (
     Alert,
     Breadcrumb,
