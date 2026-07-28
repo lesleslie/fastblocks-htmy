@@ -34,13 +34,13 @@ except PackageNotFoundError:  # running from a source checkout without an instal
     __version__ = "0.0.0+dev"
 
 # Tested compatibility range for the fastblocks-ui dependency. The hard guard is the
-# pyproject pin (`dependencies = ["fastblocks-ui>=0.6,<0.7", ...]`); this import-time
+# pyproject pin (`dependencies = ["fastblocks-ui>=0.7,<0.8", ...]`); this import-time
 # check is a friendly warning for runtime skew (e.g. `pip install fastblocks-htmy`
 # against a newer fastblocks-ui than the wheel was built/tested against). Keep this in
 # lockstep with the pyproject pin -- `tests/test_fastblocks_integration.py`'s
 # `test_ui_compat_range_matches_pyproject_pin` fails the build if they drift apart.
-_UI_MIN = (0, 6)
-_UI_MAX = (0, 7)
+_UI_MIN = (0, 7)
+_UI_MAX = (0, 8)
 
 
 def _check_fastblocks_ui() -> None:

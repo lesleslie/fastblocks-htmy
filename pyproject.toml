@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastblocks-ui>=0.6,<0.7",
+    "fastblocks-ui>=0.7,<0.8",
     # Bounded on purpose: htmy 0.13 renamed the renderer entry point
     # (`HTMY` -> `Renderer`), so the previous unbounded `>=0.11` silently
     # admitted a breaking release. Widen only after checking the renderer
@@ -58,13 +58,19 @@ exclude = ["tests*"]
 fastblocks_htmy = ["py.typed"]
 
 [tool.uv.sources]
-# fastblocks-ui 0.6.0 is not on PyPI yet (newest published is 0.5.0), so the
-# `fastblocks-ui>=0.6,<0.7` runtime pin above is unsatisfiable from the index
-# and `uv sync` fails outright. This points local development at the sibling
-# checkout. It is dev-only metadata -- uv strips `tool.uv.sources` when
-# building a distribution, so a published wheel still carries the plain
-# `>=0.6,<0.7` requirement, which means this package cannot be *released*
-# until fastblocks-ui 0.6.0 is on PyPI. REMOVE THIS once 0.6.0 ships.
+# TEMPORARY -- points local development at the sibling checkout.
+#
+# fastblocks-ui 0.7.0 IS on PyPI now and satisfies the pin above, so this is no
+# longer needed to make `uv sync` resolve. It is kept only because the
+# published 0.7.0 wheel predates the 2026-07-27 audit fixes: verified by
+# downloading it and inspecting the contents, it still carries the
+# `javascript:`-URL and attribute-name injection holes, the `tabs()` unmatched
+# `active_id` dead state, `<hTrue>`, `field()`'s duplicate DOM ids and
+# unassociated label, the stale switch `aria-checked`, and the focus ring that
+# measures 1.47:1 / 1.20:1 against WCAG's 3:1.
+#
+# Dropping this line right now would silently resolve those fixes away.
+# REMOVE IT once a fastblocks-ui release containing them is published.
 fastblocks-ui = { path = "../fastblocks-ui", editable = true }
 
 [tool.ruff]

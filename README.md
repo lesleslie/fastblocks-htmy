@@ -27,7 +27,7 @@ which components are hand-written instead and why.
 ## Install
 
 ```bash
-pip install fastblocks-htmy   # pulls fastblocks-ui (>=0.5,<0.6) and htmy
+pip install fastblocks-htmy   # pulls fastblocks-ui (>=0.7,<0.8) and htmy
 ```
 
 ## Usage
