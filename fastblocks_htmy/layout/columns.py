@@ -10,6 +10,7 @@ a single dataclass field the way it does for every other layout component
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import columns as _columns
 from htmy import Context
@@ -34,6 +35,9 @@ class Columns(FastBlocksComponent):
     gapless: bool = False
     multiline: bool = True
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _columns(
@@ -42,5 +46,7 @@ class Columns(FastBlocksComponent):
                 vcentered=self.vcentered,
                 gapless=self.gapless,
                 multiline=self.multiline,
+                class_=self.class_,
+                **self.attrs,
             )
         )

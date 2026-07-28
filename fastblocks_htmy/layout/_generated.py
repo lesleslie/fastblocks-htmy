@@ -11,7 +11,8 @@ next time this script runs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
+from typing import Any
 
 from fastblocks_ui import HeadingLevel, Size, Variant
 from fastblocks_ui import (
@@ -41,9 +42,11 @@ class Column(FastBlocksComponent):
     offset: str | None = None
     narrow: bool = False
     full: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_column(content=self.content, size=self.size, offset=self.offset, narrow=self.narrow, full=self.full))
+        return str(_column(content=self.content, size=self.size, offset=self.offset, narrow=self.narrow, full=self.full, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -54,9 +57,11 @@ class Footer(FastBlocksComponent):
     """
 
     content: object = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_footer(content=self.content))
+        return str(_footer(content=self.content, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -71,9 +76,11 @@ class Hero(FastBlocksComponent):
     variant: Variant | None = None
     size: Size | None = None
     heading_level: HeadingLevel | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_hero(title=self.title, subtitle=self.subtitle, variant=self.variant, size=self.size, heading_level=self.heading_level))
+        return str(_hero(title=self.title, subtitle=self.subtitle, variant=self.variant, size=self.size, heading_level=self.heading_level, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -86,9 +93,11 @@ class Level(FastBlocksComponent):
     left: object = None
     right: object = None
     centered: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_level(left=self.left, right=self.right, centered=self.centered))
+        return str(_level(left=self.left, right=self.right, centered=self.centered, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -101,9 +110,11 @@ class Media(FastBlocksComponent):
     content: object = None
     image: object = None
     position: str = 'start'
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_media(content=self.content, image=self.image, position=self.position))
+        return str(_media(content=self.content, image=self.image, position=self.position, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -115,9 +126,11 @@ class Section(FastBlocksComponent):
 
     content: object = None
     size: Size | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_section(content=self.content, size=self.size))
+        return str(_section(content=self.content, size=self.size, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -132,9 +145,11 @@ class Tile(FastBlocksComponent):
     parent: bool = False
     child: bool = False
     ancestor: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_tile(content=self.content, size=self.size, parent=self.parent, child=self.child, ancestor=self.ancestor))
+        return str(_tile(content=self.content, size=self.size, parent=self.parent, child=self.child, ancestor=self.ancestor, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -147,7 +162,9 @@ class Title(FastBlocksComponent):
     content: object
     size: Size | None = None
     heading_level: HeadingLevel | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_title(content=self.content, size=self.size, heading_level=self.heading_level))
+        return str(_title(content=self.content, size=self.size, heading_level=self.heading_level, class_=self.class_, **self.attrs))
 

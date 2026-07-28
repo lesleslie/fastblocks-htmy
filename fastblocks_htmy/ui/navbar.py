@@ -8,6 +8,7 @@ of ``brand``/``items`` -- outside codegen's flat-field scope.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import Variant
 from fastblocks_ui import navbar as _navbar
@@ -31,6 +32,9 @@ class Navbar(FastBlocksComponent):
     end: object = None
     variant: Variant | None = None
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _navbar(
@@ -40,5 +44,7 @@ class Navbar(FastBlocksComponent):
                 start=self.start,
                 end=self.end,
                 variant=self.variant,
+                class_=self.class_,
+                **self.attrs,
             )
         )

@@ -55,7 +55,8 @@ next time this script runs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
+from typing import Any
 
 {imports}
 from htmy import Context
@@ -156,7 +157,18 @@ def _render_component(component: dict[str, Any]) -> tuple[str, set[str]]:
             line += f" = {default_repr}"
         field_lines.append(line)
 
+    # Every component gets `class_` and `attrs` so the typed layer can carry
+    # extra classes, stable DOM ids and htmx attributes. Without these the
+    # package cannot express `hx-get`/`hx-target`/`id` at all -- unusable on
+    # the HTMX-first stack it exists to serve. Declared last so they never
+    # disturb the required/defaulted field ordering of the manifest params.
+    field_lines.append("    class_: object = None")
+    field_lines.append(
+        "    attrs: dict[str, Any] = dataclass_field(default_factory=dict)"
+    )
+
     call_args = ", ".join(f"{p['name']}=self.{p['name']}" for p in params)
+    call_args += ", class_=self.class_, **self.attrs"
 
     description = component.get("description", "")
     doc = (

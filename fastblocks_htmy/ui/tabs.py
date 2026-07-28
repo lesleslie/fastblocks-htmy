@@ -8,6 +8,7 @@ outside codegen's flat-field scope.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import tabs as _tabs
 from htmy import Context
@@ -28,6 +29,9 @@ class Tabs(FastBlocksComponent):
     label: str = "Tabs"
     custom_element: bool = False
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _tabs(
@@ -35,5 +39,7 @@ class Tabs(FastBlocksComponent):
                 active_id=self.active_id,
                 label=self.label,
                 custom_element=self.custom_element,
+                class_=self.class_,
+                **self.attrs,
             )
         )

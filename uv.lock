@@ -1043,7 +1043,7 @@ dev = [{ name = "crackerjack", specifier = ">=0.50.1" }]
 
 [[package]]
 name = "fastblocks-ui"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "../fastblocks-ui" }
 
 [package.metadata]

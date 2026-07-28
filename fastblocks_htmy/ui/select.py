@@ -8,6 +8,7 @@ elements, so this is written by hand rather than generated.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import select as _select
 from htmy import Context
@@ -21,6 +22,9 @@ class Select(FastBlocksComponent):
 
     options: list[tuple[object, object]] = field(default_factory=list)
     value: object | None = None
+
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
         return str(_select(self.options, value=self.value))

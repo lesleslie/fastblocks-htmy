@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import field as _field
 from htmy import Context
@@ -24,6 +25,9 @@ class Field(FastBlocksComponent):
     control_html: object = ""
     control_id: str | None = None
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _field(
@@ -32,5 +36,7 @@ class Field(FastBlocksComponent):
                 error_text=self.error_text,
                 control_html=self.control_html,
                 control_id=self.control_id,
+                class_=self.class_,
+                **self.attrs,
             )
         )

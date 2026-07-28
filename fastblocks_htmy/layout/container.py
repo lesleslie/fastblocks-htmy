@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import container as _container
 from htmy import Context
@@ -24,6 +25,9 @@ class Container(FastBlocksComponent):
     widescreen: bool = False
     fullhd: bool = False
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _container(
@@ -31,5 +35,7 @@ class Container(FastBlocksComponent):
                 fluid=self.fluid,
                 widescreen=self.widescreen,
                 fullhd=self.fullhd,
+                class_=self.class_,
+                **self.attrs,
             )
         )

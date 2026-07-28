@@ -7,6 +7,7 @@ Hand-written (WS-16 carve-out): ``items`` is
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import breadcrumb as _breadcrumb
 from htmy import Context
@@ -23,6 +24,9 @@ class Breadcrumb(FastBlocksComponent):
     """
 
     items: list[tuple[object, str | None]] = field(default_factory=list)
+
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
         return str(_breadcrumb(self.items))

@@ -7,6 +7,7 @@ Hand-written (WS-16 carve-out): ``items`` is ``list[tuple[object, object]]``
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import menu as _menu
 from htmy import Context
@@ -25,6 +26,9 @@ class Menu(FastBlocksComponent):
     items: list[tuple[object, object]] = field(default_factory=list)
     label: str = "Menu"
     custom_element: bool = False
+
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
         return str(

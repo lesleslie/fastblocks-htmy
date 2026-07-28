@@ -348,3 +348,57 @@ def test_generated_annotations_resolve() -> None:
     assert not unresolved, "generated dataclasses reference undefined names:\n" + "\n".join(
         unresolved
     )
+
+
+def test_components_accept_class_and_arbitrary_attrs() -> None:
+    """The typed layer must be able to carry htmx attributes and stable ids.
+
+    Without this the whole package is unusable for the framework it targets:
+    FastBlocks is an HTMX-first stack, and no component could emit `hx-get`,
+    `hx-target`, or even an `id` for a swap target.
+    """
+    html = asyncio.run(
+        Renderer().render(
+            Button(
+                "Save",
+                variant="primary",
+                class_="extra",
+                attrs={"id": "save-btn", "hx-post": "/save", "hx-target": "#result"},
+            )
+        )
+    )
+    assert 'id="save-btn"' in html
+    assert 'hx-post="/save"' in html
+    assert 'hx-target="#result"' in html
+    assert "extra" in html
+    assert "ui-button" in html  # base class preserved
+
+
+def test_generated_components_also_accept_attrs() -> None:
+    """Not just the hand-written carve-outs -- the codegen must emit it too."""
+    from fastblocks_htmy import Alert
+
+    html = asyncio.run(
+        Renderer().render(
+            Alert("Saved", variant="success", attrs={"id": "flash", "hx-swap-oob": "true"})
+        )
+    )
+    assert 'id="flash"' in html
+    assert 'hx-swap-oob="true"' in html
+
+
+def test_button_field_name_matches_the_manifest() -> None:
+    """`Button` used `text` where the manifest -- the cross-repo contract --
+    says `label`. The manifest is what the codegen reads, so a hand-written
+    carve-out deviating from it breaks the contract it is meant to honour."""
+    import dataclasses
+
+    manifest = {c["name"]: c for c in fastblocks_ui.COMPONENT_MANIFEST["components"]}
+    expected = [
+        p["name"] for p in manifest["button"]["params"] if p.get("required")
+    ]
+    actual = [f.name for f in dataclasses.fields(Button)]
+    for name in expected:
+        assert name in actual, (
+            f"Button is missing manifest param {name!r}; has {actual}"
+        )

@@ -14,7 +14,7 @@ class FastBlocksComponent:
     entirely from the ``fastblocks-ui`` CSS bundle, which keeps this layer a thin,
     type-safe veneer that cannot drift from the design system.
 
-    IMPORTANT: instantiating a component (e.g. ``Button(text="Save")``) does
+    IMPORTANT: instantiating a component (e.g. ``Button(label="Save")``) does
     **not** by itself produce markup — ``.htmy(context)`` must actually be
     called and awaited/rendered through htmy's own render pipeline (or via
     FastBlocks' ``render_component()`` template global, which does exactly

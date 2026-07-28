@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastblocks_ui import table as _table
 from htmy import Context
@@ -21,6 +22,9 @@ class Table(FastBlocksComponent):
     bordered: bool = False
     fullwidth: bool = False
 
+    class_: object = None
+    attrs: dict[str, Any] = field(default_factory=dict)
+
     def _markup(self, context: Context) -> str:
         return str(
             _table(
@@ -30,5 +34,7 @@ class Table(FastBlocksComponent):
                 hoverable=self.hoverable,
                 bordered=self.bordered,
                 fullwidth=self.fullwidth,
+                class_=self.class_,
+                **self.attrs,
             )
         )

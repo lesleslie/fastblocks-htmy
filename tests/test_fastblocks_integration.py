@@ -1,7 +1,7 @@
 """Integration test for the two documented FastBlocks template paths (WS-15).
 
 Background (see fastblocks-ui/docs/roadmap.md's cross-repo remediation plan):
-the README previously showed `[[ Button(text="Save") ]]` as if it already
+the README previously showed `[[ Button(label="Save") ]]` as if it already
 worked as a bare template expression. Two independent things needed checking:
 
 1. Does the plain string-helper path (`ui_button` etc., registered via
@@ -72,14 +72,14 @@ def test_bare_typed_component_renders_correctly_not_as_repr() -> None:
     Before `FastBlocksComponent` gained `__str__`/`__html__`, this rendered
     the HTML-escaped Python repr instead (confirmed by temporarily removing
     those methods while writing this test:
-    `'Button(text=&#39;Save&#39;, variant=&#39;primary&#39;, ...)'`). This
+    `'Button(label=&#39;Save&#39;, variant=&#39;primary&#39;, ...)'`). This
     test is the permanent regression guard for that bug.
     """
     env = _env(autoescape=True)
-    template = env.from_string('{{ Button(text="Save", variant="primary") }}')
+    template = env.from_string('{{ Button(label="Save", variant="primary") }}')
     rendered = template.render()
 
-    assert "Button(text=" not in rendered, (
+    assert "Button(label=" not in rendered, (
         "bare Button(...) rendered as a Python repr instead of markup — "
         "the FastBlocksComponent.__str__/__html__ fallback regressed"
     )
@@ -88,14 +88,14 @@ def test_bare_typed_component_renders_correctly_not_as_repr() -> None:
 
 def test_bare_typed_component_renders_correctly_without_autoescape() -> None:
     env = _env(autoescape=False)
-    template = env.from_string('{{ Button(text="Save", variant="primary") }}')
+    template = env.from_string('{{ Button(label="Save", variant="primary") }}')
     assert template.render() == str(fastblocks_ui.button("Save", variant="primary"))
 
 
 def test_bare_typed_component_renders_correctly_async() -> None:
     """Same assertion under `render_async`, matching FastBlocks' async pipeline."""
     env = _env(autoescape=True, enable_async=True)
-    template = env.from_string('{{ Button(text="Save", variant="primary") }}')
+    template = env.from_string('{{ Button(label="Save", variant="primary") }}')
     rendered = asyncio.run(template.render_async())
     assert rendered == str(fastblocks_ui.button("Save", variant="primary"))
 
@@ -192,8 +192,8 @@ def test_explicit_htmy_render_matches_bare_global_output() -> None:
     from htmy import Renderer
 
     async def render() -> str:
-        return await Renderer().render(Button(text="Save", variant="primary"))
+        return await Renderer().render(Button(label="Save", variant="primary"))
 
     explicit = asyncio.run(render())
-    bare = str(Button(text="Save", variant="primary"))
+    bare = str(Button(label="Save", variant="primary"))
     assert explicit == bare

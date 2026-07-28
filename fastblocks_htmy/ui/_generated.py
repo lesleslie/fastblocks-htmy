@@ -11,7 +11,8 @@ next time this script runs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
+from typing import Any
 
 from fastblocks_ui import Size, Variant
 from fastblocks_ui import (
@@ -38,9 +39,11 @@ class Alert(FastBlocksComponent):
 
     content: object
     variant: Variant | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_alert(content=self.content, variant=self.variant))
+        return str(_alert(content=self.content, variant=self.variant, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -53,9 +56,11 @@ class Card(FastBlocksComponent):
     header: object | None = None
     body: object | None = None
     footer: object | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_card(header=self.header, body=self.body, footer=self.footer))
+        return str(_card(header=self.header, body=self.body, footer=self.footer, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -67,9 +72,11 @@ class Checkbox(FastBlocksComponent):
 
     label: object
     checked: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_checkbox(label=self.label, checked=self.checked))
+        return str(_checkbox(label=self.label, checked=self.checked, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -83,9 +90,11 @@ class Dialog(FastBlocksComponent):
     title: object | None = None
     open: bool = False
     custom_element: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_dialog(content=self.content, title=self.title, open=self.open, custom_element=self.custom_element))
+        return str(_dialog(content=self.content, title=self.title, open=self.open, custom_element=self.custom_element, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -98,9 +107,11 @@ class Input(FastBlocksComponent):
     value: object | None = None
     placeholder: object | None = None
     type: str = 'text'
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_input(value=self.value, placeholder=self.placeholder, type=self.type))
+        return str(_input(value=self.value, placeholder=self.placeholder, type=self.type, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -114,9 +125,11 @@ class Pagination(FastBlocksComponent):
     total: int
     url_pattern: str = '?page={page}'
     siblings: int = 2
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_pagination(current=self.current, total=self.total, url_pattern=self.url_pattern, siblings=self.siblings))
+        return str(_pagination(current=self.current, total=self.total, url_pattern=self.url_pattern, siblings=self.siblings, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -131,9 +144,11 @@ class Progress(FastBlocksComponent):
     size: Size | None = None
     variant: Variant = 'primary'
     show_label: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_progress(value=self.value, max_value=self.max_value, size=self.size, variant=self.variant, show_label=self.show_label))
+        return str(_progress(value=self.value, max_value=self.max_value, size=self.size, variant=self.variant, show_label=self.show_label, class_=self.class_, **self.attrs))
 
 
 @dataclass
@@ -145,7 +160,9 @@ class Switch(FastBlocksComponent):
 
     label: object
     checked: bool = False
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
     def _markup(self, context: Context) -> str:
-        return str(_switch(label=self.label, checked=self.checked))
+        return str(_switch(label=self.label, checked=self.checked, class_=self.class_, **self.attrs))
 
