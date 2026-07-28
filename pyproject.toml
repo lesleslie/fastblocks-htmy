@@ -57,21 +57,6 @@ exclude = ["tests*"]
 [tool.setuptools.package-data]
 fastblocks_htmy = ["py.typed"]
 
-[tool.uv.sources]
-# TEMPORARY -- points local development at the sibling checkout.
-#
-# fastblocks-ui 0.7.0 IS on PyPI now and satisfies the pin above, so this is no
-# longer needed to make `uv sync` resolve. It is kept only because the
-# published 0.7.0 wheel predates the 2026-07-27 audit fixes: verified by
-# downloading it and inspecting the contents, it still carries the
-# `javascript:`-URL and attribute-name injection holes, the `tabs()` unmatched
-# `active_id` dead state, `<hTrue>`, `field()`'s duplicate DOM ids and
-# unassociated label, the stale switch `aria-checked`, and the focus ring that
-# measures 1.47:1 / 1.20:1 against WCAG's 3:1.
-#
-# Dropping this line right now would silently resolve those fixes away.
-# REMOVE IT once a fastblocks-ui release containing them is published.
-fastblocks-ui = { path = "../fastblocks-ui", editable = true }
 
 [tool.ruff]
 line-length = 88
