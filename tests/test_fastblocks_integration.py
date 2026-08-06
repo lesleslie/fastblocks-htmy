@@ -35,10 +35,10 @@ from __future__ import annotations
 
 import asyncio
 
+import fastblocks_ui
 import jinja2
 import pytest
 
-import fastblocks_ui
 from fastblocks_htmy import Button
 from fastblocks_htmy.fastblocks import template_globals
 
@@ -53,17 +53,13 @@ def test_string_helper_renders_via_plain_jinja_global() -> None:
     """`ui_button(...)` (a plain function) works as an ordinary Jinja global."""
     env = _env(autoescape=False)
     template = env.from_string('{{ ui_button("Save", variant="primary") }}')
-    assert template.render() == str(
-        fastblocks_ui.button("Save", variant="primary")
-    )
+    assert template.render() == str(fastblocks_ui.button("Save", variant="primary"))
 
 
 def test_string_helper_renders_with_autoescape_on() -> None:
     env = _env(autoescape=True)
     template = env.from_string('{{ ui_button("Save", variant="primary") }}')
-    assert template.render() == str(
-        fastblocks_ui.button("Save", variant="primary")
-    )
+    assert template.render() == str(fastblocks_ui.button("Save", variant="primary"))
 
 
 def test_bare_typed_component_renders_correctly_not_as_repr() -> None:
@@ -136,7 +132,10 @@ def test_ui_compat_range_matches_pyproject_pin() -> None:
 
     import fastblocks_htmy
 
-    if sys.version_info >= (3, 11):
+    # noqa rather than a deletion: UP036 is right that `requires-python =
+    # ">=3.13"` makes the else branch dead for every *supported* interpreter,
+    # which is exactly the case the branch is not for. See below.
+    if sys.version_info >= (3, 11):  # noqa: UP036
         import tomllib
     else:
         # This package's own `requires-python = ">=3.13"` means stdlib
@@ -149,7 +148,9 @@ def test_ui_compat_range_matches_pyproject_pin() -> None:
         tomli = pytest.importorskip("tomli")
         tomllib = tomli  # type: ignore[assignment]
 
-    pyproject_path = Path(fastblocks_htmy.__file__).resolve().parents[1] / "pyproject.toml"
+    pyproject_path = (
+        Path(fastblocks_htmy.__file__).resolve().parents[1] / "pyproject.toml"
+    )
     pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
     deps = pyproject["project"]["dependencies"]
     ui_dep = next(d for d in deps if d.startswith("fastblocks-ui"))
@@ -174,12 +175,17 @@ def test_register_with_htmy_adapter_calls_register_trusted_components() -> None:
     """
     import asyncio
 
-    from fastblocks_htmy.fastblocks import register_with_htmy_adapter, trusted_components
+    from fastblocks_htmy.fastblocks import (
+        register_with_htmy_adapter,
+        trusted_components,
+    )
 
     calls: list[dict[str, type]] = []
 
     class FakeHtmyAdapter:
-        async def register_trusted_components(self, components: dict[str, type]) -> None:
+        async def register_trusted_components(
+            self, components: dict[str, type]
+        ) -> None:
             calls.append(components)
 
     asyncio.run(register_with_htmy_adapter(FakeHtmyAdapter()))

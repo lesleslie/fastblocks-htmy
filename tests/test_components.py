@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import dataclasses
 import asyncio
+import dataclasses
 import subprocess
 import sys
 from pathlib import Path
@@ -21,13 +21,13 @@ from fastblocks_htmy import (
     Columns,
     Container,
     Dialog,
+    Dropdown,
     Field,
     Footer,
     Hero,
     Input,
     Level,
     Media,
-    Menu,
     Navbar,
     Pagination,
     Progress,
@@ -140,8 +140,10 @@ class TestGeneratedComponentParity:
         )
 
     def test_dialog(self) -> None:
-        assert render(Dialog("content", title="T")) == str(
-            fastblocks_ui.dialog("content", title="T")
+        # `id` is required as of fastblocks-ui 0.8.0: the dialog is opened by
+        # `command="show-modal" commandfor="{id}"`, so it needs a stable target.
+        assert render(Dialog("content", id="d", title="T")) == str(
+            fastblocks_ui.dialog("content", id="d", title="T")
         )
 
     def test_pagination(self) -> None:
@@ -213,9 +215,11 @@ class TestHandWrittenCarveOutParity:
         items = [("t1", "Tab 1", "content")]
         assert render(Tabs(items)) == str(fastblocks_ui.tabs(items))
 
-    def test_menu(self) -> None:
+    def test_dropdown(self) -> None:
         items = [("Home", "/")]
-        assert render(Menu(items)) == str(fastblocks_ui.menu(items))
+        assert render(Dropdown(items, id="m")) == str(
+            fastblocks_ui.dropdown(items, id="m")
+        )
 
     def test_navbar(self) -> None:
         items = [("Home", "/")]
@@ -242,7 +246,11 @@ def test_generated_components_are_in_sync_with_manifest() -> None:
     """
     repo_root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
-        [sys.executable, str(repo_root / "scripts" / "generate_components.py"), "--check"],
+        [
+            sys.executable,
+            str(repo_root / "scripts" / "generate_components.py"),
+            "--check",
+        ],
         capture_output=True,
         text=True,
     )
@@ -302,9 +310,9 @@ def test_adapter_inline_js_wraps_real_enhance_js() -> None:
     # Real enhance.js -- deliberately NOT fastblocks_ui.get_js_path() (the thin
     # fastblocks-ui.js wrapper), whose relative `from './enhance.js'` import
     # wouldn't resolve once inlined into an arbitrary page.
-    real_js = (
-        Path(fastblocks_ui.get_static_path()) / "js" / "enhance.js"
-    ).read_text(encoding="utf-8")
+    real_js = (Path(fastblocks_ui.get_static_path()) / "js" / "enhance.js").read_text(
+        encoding="utf-8"
+    )
     assert real_js in html
 
 
@@ -345,8 +353,8 @@ def test_generated_annotations_resolve() -> None:
             except NameError as exc:
                 unresolved.append(f"{module.__name__}.{name}: {exc}")
 
-    assert not unresolved, "generated dataclasses reference undefined names:\n" + "\n".join(
-        unresolved
+    assert not unresolved, (
+        "generated dataclasses reference undefined names:\n" + "\n".join(unresolved)
     )
 
 
@@ -380,7 +388,9 @@ def test_generated_components_also_accept_attrs() -> None:
 
     html = asyncio.run(
         Renderer().render(
-            Alert("Saved", variant="success", attrs={"id": "flash", "hx-swap-oob": "true"})
+            Alert(
+                "Saved", variant="success", attrs={"id": "flash", "hx-swap-oob": "true"}
+            )
         )
     )
     assert 'id="flash"' in html
@@ -394,9 +404,7 @@ def test_button_field_name_matches_the_manifest() -> None:
     import dataclasses
 
     manifest = {c["name"]: c for c in fastblocks_ui.COMPONENT_MANIFEST["components"]}
-    expected = [
-        p["name"] for p in manifest["button"]["params"] if p.get("required")
-    ]
+    expected = [p["name"] for p in manifest["button"]["params"] if p.get("required")]
     actual = [f.name for f in dataclasses.fields(Button)]
     for name in expected:
         assert name in actual, (

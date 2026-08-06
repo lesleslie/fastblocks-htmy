@@ -8,17 +8,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This is the first tracked entry; earlier `0.1.0`/`0.2.0` history was not
 retroactively documented here.
 
+## [Unreleased]
+
+### Changed
+
+- **BREAKING — deps: require fastblocks-ui `>=0.8,<0.9`** (was `>=0.7,<0.8`).
+  `_UI_MIN`/`_UI_MAX` moved to `(0, 8)`/`(0, 9)` to match. fastblocks-ui 0.8.0
+  is a breaking release, so this is not an optional upgrade — the two must move
+  together.
+- **BREAKING — `Menu` is now `Dropdown`**, tracking the same rename in
+  fastblocks-ui 0.8.0 (`fastblocks_htmy/ui/menu.py` → `ui/dropdown.py`). The
+  adapter's `template_globals` keys change with it: `menu`/`Menu` →
+  `dropdown`/`Dropdown`. It now renders as a popover and **requires `id`**,
+  since the trigger targets it by id rather than by JavaScript.
+- **BREAKING — `Dialog` requires `id`** and `open` is replaced by `autoshow`.
+  Every dialog is modal in fastblocks-ui 0.8.0; `open` rendered a *non-modal*
+  dialog, so it was removed rather than silently reinterpreted. Passing it now
+  raises `TypeError`.
+
+### Added
+
+- Wrappers for the components fastblocks-ui 0.8.0 added: `Shell` (codegen'd),
+  plus hand-written `NavList` and `NavGroups` carve-outs. `Burger` and `Drawer`
+  are now codegen'd. All six are wired into both adapter component maps.
+
+### Internal
+
+- codegen: `scripts/generate_components.py` now pushes generated output through
+  `ruff check --fix-only` and `ruff format` before writing. Previously the
+  generator and ruff disagreed permanently — running the formatter over the
+  generated files broke `--check`, and regenerating them broke the formatter —
+  so the two CI gates could not both be green. They now share a fixed point.
+
 ## [0.4.0] - 2026-07-28
 
 ### Added
 
-- api: Class_/attrs passthrough, manifest-aligned Button, LICENSE
+- api: Class\_/attrs passthrough, manifest-aligned Button, LICENSE
 - Scaffold fastblocks-htmy (typed htmy layer over fastblocks-ui)
 
 ### Fixed
 
 - Commit the package source that was never tracked
-- deps: Pin fastblocks-ui >=0.7,<0.8 to match the published release
+- deps: Pin fastblocks-ui >=0.7,\<0.8 to match the published release
 
 ### Documentation
 

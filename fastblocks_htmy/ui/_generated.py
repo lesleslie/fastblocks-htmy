@@ -20,6 +20,9 @@ from fastblocks_ui import (
     alert as _alert,
 )
 from fastblocks_ui import (
+    burger as _burger,
+)
+from fastblocks_ui import (
     card as _card,
 )
 from fastblocks_ui import (
@@ -27,6 +30,9 @@ from fastblocks_ui import (
 )
 from fastblocks_ui import (
     dialog as _dialog,
+)
+from fastblocks_ui import (
+    drawer as _drawer,
 )
 from fastblocks_ui import (
     input as _input,
@@ -62,6 +68,29 @@ class Alert(FastBlocksComponent):
             _alert(
                 content=self.content,
                 variant=self.variant,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
+
+
+@dataclass
+class Burger(FastBlocksComponent):
+    """Burger button that toggles a drawer via the Popover API.
+
+    Thin wrapper over :func:`fastblocks_ui.burger`; emits identical markup.
+    """
+
+    controls: str
+    label: object = "Menu"
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
+
+    def _markup(self, context: Context) -> str:
+        return str(
+            _burger(
+                controls=self.controls,
+                label=self.label,
                 class_=self.class_,
                 **self.attrs,
             )
@@ -121,9 +150,9 @@ class Dialog(FastBlocksComponent):
     """
 
     content: object
+    id: str
     title: object | None = None
-    open: bool = False
-    custom_element: bool = False
+    autoshow: bool = False
     class_: object = None
     attrs: dict[str, Any] = dataclass_field(default_factory=dict)
 
@@ -131,9 +160,38 @@ class Dialog(FastBlocksComponent):
         return str(
             _dialog(
                 content=self.content,
+                id=self.id,
                 title=self.title,
-                open=self.open,
-                custom_element=self.custom_element,
+                autoshow=self.autoshow,
+                class_=self.class_,
+                **self.attrs,
+            )
+        )
+
+
+@dataclass
+class Drawer(FastBlocksComponent):
+    """Off-canvas panel built on the Popover API.
+
+    Thin wrapper over :func:`fastblocks_ui.drawer`; emits identical markup.
+    """
+
+    content: object
+    id: str
+    label: str | None = None
+    side: str = "end"
+    tag: str = "div"
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
+
+    def _markup(self, context: Context) -> str:
+        return str(
+            _drawer(
+                content=self.content,
+                id=self.id,
+                label=self.label,
+                side=self.side,
+                tag=self.tag,
                 class_=self.class_,
                 **self.attrs,
             )

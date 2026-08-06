@@ -1,6 +1,6 @@
 [project]
 name = "fastblocks-htmy"
-version = "0.4.0"
+version = "0.5.0"
 description = "Type-safe htmy components and a FastBlocks adapter over the fastblocks-ui design system"
 authors = [{name = "FastBlocks UI Team", email = "team@fastblocks-ui.dev"}]
 readme = "README.md"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastblocks-ui>=0.7,<0.8",
+    "fastblocks-ui>=0.8,<0.9",
     # Bounded on purpose: htmy 0.13 renamed the renderer entry point
     # (`HTMY` -> `Renderer`), so the previous unbounded `>=0.11` silently
     # admitted a breaking release. Widen only after checking the renderer

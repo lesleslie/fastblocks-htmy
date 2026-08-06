@@ -15,20 +15,25 @@ from .layout import (
     Hero,
     Level,
     Media,
+    NavGroups,
+    NavList,
     Section,
+    Shell,
     Tile,
     Title,
 )
 from .ui import (
     Alert,
     Breadcrumb,
+    Burger,
     Button,
     Card,
     Checkbox,
     Dialog,
+    Drawer,
+    Dropdown,
     Field,
     Input,
-    Menu,
     Navbar,
     Pagination,
     Progress,
@@ -50,8 +55,8 @@ except PackageNotFoundError:  # running from a source checkout without an instal
 # against a newer fastblocks-ui than the wheel was built/tested against). Keep this in
 # lockstep with the pyproject pin -- `tests/test_fastblocks_integration.py`'s
 # `test_ui_compat_range_matches_pyproject_pin` fails the build if they drift apart.
-_UI_MIN = (0, 7)
-_UI_MAX = (0, 8)
+_UI_MIN = (0, 8)
+_UI_MAX = (0, 9)
 
 
 def _check_fastblocks_ui() -> None:
@@ -76,6 +81,11 @@ def _check_fastblocks_ui() -> None:
 _check_fastblocks_ui()
 
 __all__ = [
+    "Shell",
+    "NavList",
+    "NavGroups",
+    "Drawer",
+    "Burger",
     "Alert",
     "Breadcrumb",
     "Button",
@@ -92,7 +102,7 @@ __all__ = [
     "Input",
     "Level",
     "Media",
-    "Menu",
+    "Dropdown",
     "Navbar",
     "Pagination",
     "Progress",

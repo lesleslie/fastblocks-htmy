@@ -35,6 +35,9 @@ from fastblocks_ui import (
     section as _section,
 )
 from fastblocks_ui import (
+    shell as _shell,
+)
+from fastblocks_ui import (
     tile as _tile,
 )
 from fastblocks_ui import (
@@ -184,6 +187,35 @@ class Section(FastBlocksComponent):
         return str(
             _section(
                 content=self.content, size=self.size, class_=self.class_, **self.attrs
+            )
+        )
+
+
+@dataclass
+class Shell(FastBlocksComponent):
+    """Full-bleed page shell with optional sticky aside column.
+
+    Thin wrapper over :func:`fastblocks_ui.shell`; emits identical markup.
+    """
+
+    main: object
+    aside: object = None
+    aside_width: str | None = None
+    max_width: str | None = None
+    main_id: str | None = None
+    class_: object = None
+    attrs: dict[str, Any] = dataclass_field(default_factory=dict)
+
+    def _markup(self, context: Context) -> str:
+        return str(
+            _shell(
+                main=self.main,
+                aside=self.aside,
+                aside_width=self.aside_width,
+                max_width=self.max_width,
+                main_id=self.main_id,
+                class_=self.class_,
+                **self.attrs,
             )
         )
 

@@ -21,13 +21,14 @@ a typed htmy wrapper, plus the FastBlocks adapter (`asset_paths`, `asset_urls`,
 were hand-written first (Phase 1); the rest were added by WS-16's manifest-driven
 codegen (`scripts/generate_components.py`) — see `fastblocks_htmy/ui/_generated.py`
 and `fastblocks_htmy/layout/_generated.py`, and each carve-out module's docstring
-(`Columns`, `Select`, `Tabs`, `Menu`, `Navbar`, `Breadcrumb`, `ValidationSummary`) for
+(`Columns`, `Select`, `Tabs`, `Dropdown`, `Navbar`, `Breadcrumb`, `NavList`,
+`NavGroups`, `ValidationSummary`) for
 which components are hand-written instead and why.
 
 ## Install
 
 ```bash
-pip install fastblocks-htmy   # pulls fastblocks-ui (>=0.7,<0.8) and htmy
+pip install fastblocks-htmy   # pulls fastblocks-ui (>=0.8,<0.9) and htmy
 ```
 
 ## Usage
