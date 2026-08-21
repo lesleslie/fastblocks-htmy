@@ -1,14 +1,14 @@
 [project]
 name = "fastblocks-htmy"
-version = "0.5.0"
-description = "Type-safe htmy components and a FastBlocks adapter over the fastblocks-ui design system"
+version = "0.6.0"
+description = "Deprecated shim; install fastblocks>=0.31.0"
 authors = [{name = "FastBlocks UI Team", email = "team@fastblocks-ui.dev"}]
 readme = "README.md"
 license = "BSD-3-Clause"
 requires-python = ">=3.13"
-keywords = ["htmy", "components", "fastblocks", "html", "design-system", "type-safe"]
+keywords = ["htmy", "components", "fastblocks", "html", "design-system", "type-safe", "shim", "deprecated"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 7 - Inactive",
     "Environment :: Web Environment",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
@@ -18,7 +18,15 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 
+# 0.6.x is a shim-only release: the typed components are absorbed into
+# fastblocks 0.31.x proper (see fastblocks/adapters/templates/htmy_components).
+# Listing fastblocks>=0.31.0 here makes `pip install fastblocks-htmy==0.6.x`
+# auto-install the absorbed package so the shim's import-time re-export
+# resolves. fastblocks-ui and htmy stay as explicit pins for callers that
+# still import them at top level (e.g. tests in fastblocks-htmy 0.5.x
+# not yet migrated).
 dependencies = [
+    "fastblocks>=0.31.0",
     "fastblocks-ui>=0.8,<0.9",
     # Bounded on purpose: htmy 0.13 renamed the renderer entry point
     # (`HTMY` -> `Renderer`), so the previous unbounded `>=0.11` silently
