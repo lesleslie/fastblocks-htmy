@@ -1,5 +1,20 @@
 # FastBlocks htmy
 
+> ⚠️ **DEPRECATED — This project has been merged into [`fastblocks`](https://github.com/lesleslie/fastblocks) and is no longer maintained.**
+>
+> All `fastblocks-htmy` functionality now ships in `fastblocks>=0.31.0` as a
+> first-party integration. Please:
+>
+> - Uninstall `fastblocks-htmy`
+> - Upgrade to `fastblocks>=0.31.0`
+> - See the [fastblocks htmy integration docs](https://github.com/lesleslie/fastblocks#htmy) for migration guidance
+>
+> This repository is preserved read-only for historical reference
+> (PyPI classifier: `Development Status :: 7 - Inactive`). No further
+> releases will be made.
+>
+> _Archived 2026-08-28._
+
 Type-safe [htmy](https://pypi.org/project/htmy/) components and a FastBlocks adapter
 built on top of the [`fastblocks-ui`](https://github.com/lesleslie/fastblocks-ui)
 design system.
